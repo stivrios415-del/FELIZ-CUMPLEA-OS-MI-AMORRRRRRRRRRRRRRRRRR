@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz cumpleaños esposa mía 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Great Vibes', cursive;
+      background: linear-gradient(135deg, #ffc0cb, #ffe4e1);
+      overflow: hidden;
+    }
+
+    .page {
+      width: 100vw;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 100vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      transition: left 1s ease-in-out;
+    }
+
+    .page.active {
+      left: 0;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      color: #c71585;
+      text-shadow: 2px 2px 5px #fff;
+    }
+
+    p {
+      font-size: 1.8rem;
+      color: #800040;
+      max-width: 650px;
+      margin-top: 1rem;
+    }
+
+    button {
+      margin-top: 2rem;
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #ff1493;
+      transform: scale(1.05);
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: float 10s infinite ease-in;
+      opacity: 0.6;
+    }
+
+    .heart::before, .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      top: 0;
+      left: -10px;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(45deg);
+        opacity: 0.2;
+      }
+    }
+
+    /* Botón para activar sonido (por restricciones de autoplay en algunos navegadores) */
+    #playMusicBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff69b4;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Páginas -->
+  <div class="page active" id="page1">
+    <h1>Hola mi princesa 💌</h1>
+    <p>Hoy quiero regalarte algo especial… en este día que Dios te trajo al mundo, mi amor.</p>
+    <button onclick="nextPage()">Ver más</button>
+  </div>
+
+  <div class="page" id="page2">
+    <h1>Gracias por existir en mi vida 💖</h1>
+    <p>Tu sonrisa ilumina mis días y tu voz es la melodía que más amo escuchar. Eres mi sueño hecho realidad.</p>
+    <button onclick="nextPage()">Siguiente</button>
+  </div>
+
+  <div class="page" id="page3">
+    <h1>Siempre juntos 💘</h1>
+    <p>Prometo cuidarte, respetarte y hacerte sentir amada todos los días de nuestras vidas. Eres mi todo.</p>
+    <button onclick="nextPage()">Siguiente</button>
+  </div>
+
+  <div class="page" id="page4">
+    <h1>Te amo 💞</h1>
+    <p>Y siempre te amaré, más allá del tiempo y de la vida. Gracias por ser tú.</p>
+    <button onclick="nextPage()">Siguiente</button>
+  </div>
+
+  <div class="page" id="page5">
+    <h1>Te adoro con toda mi alma 💞</h1>
+    <p>Eres esa persona que le da luz a mis malos días. Te agradezco que siempre estés para mí.</p>
+    <button onclick="restart()">Volver a leer 💕</button>
+  </div>
+
+  <!-- Música de fondo -->
+  <audio id="music" loop autoplay>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <button id="playMusicBtn" onclick="playMusic()">🎵 Activar música</button>
+
+  <!-- Corazones flotantes -->
+  <script>
+    const totalHearts = 35;
+    for (let i = 0; i < totalHearts; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+      heart.style.opacity = Math.random();
+      document.body.appendChild(heart);
+    }
+
+    // Navegación entre páginas
+    let currentPage = 1;
+    const totalPages = 5;
+
+    function nextPage() {
+      document.getElementById(`page${currentPage}`).classList.remove('active');
+      currentPage++;
+      if (currentPage > totalPages) currentPage = 1;
+      document.getElementById(`page${currentPage}`).classList.add('active');
+    }
+
+    function restart() {
+      document.getElementById(`page${currentPage}`).classList.remove('active');
+      currentPage = 1;
+      document.getElementById(`page${currentPage}`).classList.add('active');
+    }
+
+    // Autoplay fix: algunos navegadores bloquean audio automático
+    const music = document.getElementById('music');
+    const playBtn = document.getElementById('playMusicBtn');
+
+    function playMusic() {
+      music.play();
+      playBtn.style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const playPromise = music.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // Si el navegador bloquea el autoplay, muestra el botón
+          playBtn.style.display = 'block';
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
